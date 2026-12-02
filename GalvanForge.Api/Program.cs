@@ -16,15 +16,14 @@ builder.Services.AddDbContext<GalvanForgeDbContext>(o => o.UseSqlServer(connecti
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Swagger fica ligado em todos os ambientes para o projeto ser navegável online.
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.MapControllers();
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
 app.Run();
 
